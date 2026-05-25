@@ -34,8 +34,9 @@ public class BasicChatExample {
                         + "You'll chat with an AI assistant powered by DeepSeek.");
 
         // Get API key (from environment or interactive input)
-        String apiKey = ExampleUtils.getApiKey(
-                "DEEPSEEK_API_KEY", "DeepSeek", "https://platform.deepseek.com/api_keys");
+        String apiKey =
+                ExampleUtils.getApiKey(
+                        "DEEPSEEK_API_KEY", "DeepSeek", "https://platform.deepseek.com/api_keys");
 
         // Create Agent with minimal configuration
         ReActAgent agent =
