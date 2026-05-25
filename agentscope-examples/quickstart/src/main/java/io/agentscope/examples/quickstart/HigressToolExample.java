@@ -64,7 +64,7 @@ public class HigressToolExample {
                         .model(
                                 OpenAIChatModel.builder()
                                         .apiKey(apiKey)
-                                        .modelName("qwen-max")
+                                        .modelName("deepseek-chat")
                                         .baseUrl("https://api.deepseek.com/v1")
                                         .stream(true)
                                         .formatter(new DeepSeekFormatter())

@@ -49,7 +49,7 @@ public class HayStackRAGExample {
                         .model(
                                 OpenAIChatModel.builder()
                                         .apiKey(apiKey)
-                                        .modelName("qwen-plus")
+                                        .modelName("deepseek-chat")
                                         .build())
                         .knowledge(
                                 HayStackKnowledge.builder()

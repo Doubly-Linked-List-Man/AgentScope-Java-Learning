@@ -132,7 +132,7 @@ public class TTSExample {
         OpenAIChatModel chatModel =
                 OpenAIChatModel.builder()
                         .apiKey(apiKey)
-                        .modelName("qwen-plus")
+                        .modelName("deepseek-chat")
                         .baseUrl("https://api.deepseek.com/v1")
                         .build();
 
@@ -302,7 +302,7 @@ public class TTSExample {
         OpenAIChatModel chatModel =
                 OpenAIChatModel.builder()
                         .apiKey(apiKey)
-                        .modelName("qwen-plus")
+                        .modelName("deepseek-chat")
                         .baseUrl("https://api.deepseek.com/v1")
                         .build();
 

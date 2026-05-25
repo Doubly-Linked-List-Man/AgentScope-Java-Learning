@@ -52,7 +52,7 @@ public class RAGFlowRAGExample {
                         .model(
                                 OpenAIChatModel.builder()
                                         .apiKey(apiKey)
-                                        .modelName("qwen-plus")
+                                        .modelName("deepseek-chat")
                                         .build())
                         .knowledge(
                                 RAGFlowKnowledge.builder()

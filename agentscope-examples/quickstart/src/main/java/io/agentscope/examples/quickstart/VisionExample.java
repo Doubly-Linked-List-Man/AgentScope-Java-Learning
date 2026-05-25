@@ -57,7 +57,7 @@ public class VisionExample {
                         .model(
                                 OpenAIChatModel.builder()
                                         .apiKey(apiKey)
-                                        .modelName("qwen-vl-max") // Vision model
+                                        .modelName("deepseek-chat") // Vision model
                                         .baseUrl("https://api.deepseek.com/v1")
                                         .stream(true)
                                         .formatter(new DeepSeekFormatter())

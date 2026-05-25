@@ -47,7 +47,7 @@ public class MsgHubExample {
         OpenAIChatModel model =
                 OpenAIChatModel.builder()
                         .apiKey(apiKey)
-                        .modelName("qwen-plus")
+                        .modelName("deepseek-chat")
                         .baseUrl("https://api.deepseek.com/v1")
                         .formatter(new DeepSeekMultiAgentFormatter())
                         .build();

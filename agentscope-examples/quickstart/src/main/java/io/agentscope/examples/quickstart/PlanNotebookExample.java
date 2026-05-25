@@ -185,7 +185,7 @@ public class PlanNotebookExample {
                         .model(
                                 OpenAIChatModel.builder()
                                         .apiKey(apiKey)
-                                        .modelName("qwen-plus")
+                                        .modelName("deepseek-chat")
                                         .baseUrl("https://api.deepseek.com/v1")
                                         .stream(false)
                                         .formatter(new DeepSeekFormatter())
