@@ -19,7 +19,7 @@ import io.agentscope.core.ReActAgent;
 import io.agentscope.core.agent.EventType;
 import io.agentscope.core.agent.StreamOptions;
 import io.agentscope.core.message.Msg;
-import io.agentscope.core.model.DashScopeChatModel;
+import io.agentscope.core.model.OpenAIChatModel;
 import io.agentscope.core.session.JsonSession;
 import io.agentscope.core.session.Session;
 import io.agentscope.examples.quickstart.util.MsgUtils;
@@ -97,9 +97,10 @@ public class StreamingWebExample {
                     ReActAgent.builder()
                             .name("WebAgent")
                             .model(
-                                    DashScopeChatModel.builder()
+                                    OpenAIChatModel.builder()
                                             .apiKey(apiKey)
                                             .modelName("qwen-plus")
+                                            .baseUrl("https://api.deepseek.com/v1")
                                             .stream(true)
                                             .build())
                             .build();

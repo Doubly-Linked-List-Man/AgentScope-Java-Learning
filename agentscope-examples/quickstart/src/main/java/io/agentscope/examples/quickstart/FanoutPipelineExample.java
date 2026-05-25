@@ -16,12 +16,12 @@
 package io.agentscope.examples.quickstart;
 
 import io.agentscope.core.ReActAgent;
-import io.agentscope.core.formatter.dashscope.DashScopeChatFormatter;
+import io.agentscope.core.formatter.openai.DeepSeekFormatter;
 import io.agentscope.core.memory.InMemoryMemory;
 import io.agentscope.core.message.Msg;
 import io.agentscope.core.message.MsgRole;
 import io.agentscope.core.message.TextBlock;
-import io.agentscope.core.model.DashScopeChatModel;
+import io.agentscope.core.model.OpenAIChatModel;
 import io.agentscope.core.pipeline.FanoutPipeline;
 import io.agentscope.core.tool.Toolkit;
 import io.agentscope.examples.quickstart.util.MsgUtils;
@@ -52,7 +52,9 @@ public class FanoutPipelineExample {
                         + "You'll see both concurrent and sequential execution for comparison!");
 
         // Get API key
-        String apiKey = ExampleUtils.getDashScopeApiKey();
+        String apiKey =
+                ExampleUtils.getApiKey(
+                        "DEEPSEEK_API_KEY", "DeepSeek", "https://platform.deepseek.com/api_keys");
 
         System.out.println("Setting up expert review panel...\n");
 
@@ -145,10 +147,12 @@ public class FanoutPipelineExample {
                             + "Keep your review concise (3-5 sentences). Start your response with"
                             + " 'TECHNICAL REVIEW:'")
                 .model(
-                        DashScopeChatModel.builder().apiKey(apiKey).modelName("qwen-plus").stream(
-                                        true)
-                                .enableThinking(false)
-                                .formatter(new DashScopeChatFormatter())
+                        OpenAIChatModel.builder()
+                                .apiKey(apiKey)
+                                .modelName("qwen-plus")
+                                .baseUrl("https://api.deepseek.com/v1")
+                                .stream(true)
+                                .formatter(new DeepSeekFormatter())
                                 .build())
                 .memory(new InMemoryMemory())
                 .toolkit(new Toolkit())
@@ -175,10 +179,12 @@ public class FanoutPipelineExample {
                                 + "Keep your review concise (3-5 sentences). "
                                 + "Start your response with 'UX REVIEW:'")
                 .model(
-                        DashScopeChatModel.builder().apiKey(apiKey).modelName("qwen-plus").stream(
-                                        true)
-                                .enableThinking(false)
-                                .formatter(new DashScopeChatFormatter())
+                        OpenAIChatModel.builder()
+                                .apiKey(apiKey)
+                                .modelName("qwen-plus")
+                                .baseUrl("https://api.deepseek.com/v1")
+                                .stream(true)
+                                .formatter(new DeepSeekFormatter())
                                 .build())
                 .memory(new InMemoryMemory())
                 .toolkit(new Toolkit())
@@ -205,10 +211,12 @@ public class FanoutPipelineExample {
                                 + "Keep your review concise (3-5 sentences). "
                                 + "Start your response with 'BUSINESS REVIEW:'")
                 .model(
-                        DashScopeChatModel.builder().apiKey(apiKey).modelName("qwen-plus").stream(
-                                        true)
-                                .enableThinking(false)
-                                .formatter(new DashScopeChatFormatter())
+                        OpenAIChatModel.builder()
+                                .apiKey(apiKey)
+                                .modelName("qwen-plus")
+                                .baseUrl("https://api.deepseek.com/v1")
+                                .stream(true)
+                                .formatter(new DeepSeekFormatter())
                                 .build())
                 .memory(new InMemoryMemory())
                 .toolkit(new Toolkit())

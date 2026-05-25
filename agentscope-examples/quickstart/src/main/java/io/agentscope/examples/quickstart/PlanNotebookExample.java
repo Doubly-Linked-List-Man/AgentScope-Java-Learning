@@ -16,7 +16,7 @@
 package io.agentscope.examples.quickstart;
 
 import io.agentscope.core.ReActAgent;
-import io.agentscope.core.formatter.dashscope.DashScopeChatFormatter;
+import io.agentscope.core.formatter.openai.DeepSeekFormatter;
 import io.agentscope.core.hook.Hook;
 import io.agentscope.core.hook.HookEvent;
 import io.agentscope.core.hook.PostActingEvent;
@@ -24,7 +24,7 @@ import io.agentscope.core.memory.InMemoryMemory;
 import io.agentscope.core.message.Msg;
 import io.agentscope.core.message.MsgRole;
 import io.agentscope.core.message.TextBlock;
-import io.agentscope.core.model.DashScopeChatModel;
+import io.agentscope.core.model.OpenAIChatModel;
 import io.agentscope.core.plan.PlanNotebook;
 import io.agentscope.core.plan.model.Plan;
 import io.agentscope.core.plan.model.SubTask;
@@ -148,7 +148,9 @@ public class PlanNotebookExample {
                 "PlanNotebook Example",
                 "Watch how the agent creates and executes a plan step-by-step!");
 
-        String apiKey = ExampleUtils.getDashScopeApiKey();
+        String apiKey =
+                ExampleUtils.getApiKey(
+                        "DEEPSEEK_API_KEY", "DeepSeek", "https://platform.deepseek.com/api_keys");
 
         // Setup tools and PlanNotebook
         Toolkit toolkit = new Toolkit();
@@ -181,11 +183,12 @@ public class PlanNotebookExample {
                                         + "3. Use finish_subtask after completing each\n"
                                         + "4. Call finish_plan when all done")
                         .model(
-                                DashScopeChatModel.builder()
+                                OpenAIChatModel.builder()
                                         .apiKey(apiKey)
                                         .modelName("qwen-plus")
+                                        .baseUrl("https://api.deepseek.com/v1")
                                         .stream(false)
-                                        .formatter(new DashScopeChatFormatter())
+                                        .formatter(new DeepSeekFormatter())
                                         .build())
                         .memory(new InMemoryMemory())
                         .toolkit(toolkit)

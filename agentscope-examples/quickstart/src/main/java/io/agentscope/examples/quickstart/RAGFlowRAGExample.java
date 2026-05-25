@@ -18,7 +18,7 @@ package io.agentscope.examples.quickstart;
 import io.agentscope.core.ReActAgent;
 import io.agentscope.core.agent.user.UserAgent;
 import io.agentscope.core.message.Msg;
-import io.agentscope.core.model.DashScopeChatModel;
+import io.agentscope.core.model.OpenAIChatModel;
 import io.agentscope.core.rag.RAGMode;
 import io.agentscope.core.rag.integration.ragflow.RAGFlowConfig;
 import io.agentscope.core.rag.integration.ragflow.RAGFlowKnowledge;
@@ -33,7 +33,9 @@ public class RAGFlowRAGExample {
         String ragflowApiKey = System.getenv("RAGFLOW_API_KEY");
         String ragflowBaseUrl = System.getenv("RAGFLOW_BASE_URL");
         String datasetId = System.getenv("RAGFLOW_DATASET_ID");
-        String apiKey = ExampleUtils.getDashScopeApiKey();
+        String apiKey =
+                ExampleUtils.getApiKey(
+                        "DEEPSEEK_API_KEY", "DeepSeek", "https://platform.deepseek.com/api_keys");
 
         if (ragflowApiKey == null || ragflowBaseUrl == null || datasetId == null) {
             System.err.println("Error: Required environment variables not set.");
@@ -48,7 +50,7 @@ public class RAGFlowRAGExample {
                 ReActAgent.builder()
                         .name("KnowledgeAssistant")
                         .model(
-                                DashScopeChatModel.builder()
+                                OpenAIChatModel.builder()
                                         .apiKey(apiKey)
                                         .modelName("qwen-plus")
                                         .build())

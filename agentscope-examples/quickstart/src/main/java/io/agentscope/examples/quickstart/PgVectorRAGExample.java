@@ -18,9 +18,9 @@ package io.agentscope.examples.quickstart;
 import io.agentscope.core.ReActAgent;
 import io.agentscope.core.embedding.EmbeddingModel;
 import io.agentscope.core.embedding.dashscope.DashScopeTextEmbedding;
-import io.agentscope.core.formatter.dashscope.DashScopeChatFormatter;
+import io.agentscope.core.formatter.openai.DeepSeekFormatter;
 import io.agentscope.core.memory.InMemoryMemory;
-import io.agentscope.core.model.DashScopeChatModel;
+import io.agentscope.core.model.OpenAIChatModel;
 import io.agentscope.core.rag.Knowledge;
 import io.agentscope.core.rag.RAGMode;
 import io.agentscope.core.rag.knowledge.SimpleKnowledge;
@@ -67,7 +67,9 @@ public class PgVectorRAGExample {
                         + "  - Adding documents and Q&A with knowledge base");
 
         // Get configuration from environment
-        String apiKey = ExampleUtils.getDashScopeApiKey();
+        String apiKey =
+                ExampleUtils.getApiKey(
+                        "DEEPSEEK_API_KEY", "DeepSeek", "https://platform.deepseek.com/api_keys");
         String pgHost = getEnvOrDefault("PG_HOST", "localhost");
         String pgPort = getEnvOrDefault("PG_PORT", "5432");
         String pgDatabase = getEnvOrDefault("PG_DATABASE", "vectordb");
@@ -90,6 +92,7 @@ public class PgVectorRAGExample {
                 DashScopeTextEmbedding.builder()
                         .apiKey(apiKey)
                         .modelName("text-embedding-v3")
+                        .baseUrl("https://api.deepseek.com/v1")
                         .dimensions(EMBEDDING_DIMENSIONS)
                         .build();
         System.out.println(
@@ -193,12 +196,12 @@ public class PgVectorRAGExample {
                                         + "使用retrieve_knowledge工具从知识库中检索相关信息，然后基于检索到的内容给出准确的回答。"
                                         + "如果知识库中没有相关信息，请诚实地告知用户。")
                         .model(
-                                DashScopeChatModel.builder()
+                                OpenAIChatModel.builder()
                                         .apiKey(apiKey)
                                         .modelName("qwen-plus")
+                                        .baseUrl("https://api.deepseek.com/v1")
                                         .stream(true)
-                                        .enableThinking(false)
-                                        .formatter(new DashScopeChatFormatter())
+                                        .formatter(new DeepSeekFormatter())
                                         .build())
                         .memory(new InMemoryMemory())
                         .toolkit(new Toolkit())

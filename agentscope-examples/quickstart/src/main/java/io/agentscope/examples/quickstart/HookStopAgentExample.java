@@ -16,7 +16,7 @@
 package io.agentscope.examples.quickstart;
 
 import io.agentscope.core.ReActAgent;
-import io.agentscope.core.formatter.dashscope.DashScopeChatFormatter;
+import io.agentscope.core.formatter.openai.DeepSeekFormatter;
 import io.agentscope.core.hook.Hook;
 import io.agentscope.core.hook.HookEvent;
 import io.agentscope.core.hook.PostReasoningEvent;
@@ -26,7 +26,7 @@ import io.agentscope.core.message.MsgRole;
 import io.agentscope.core.message.TextBlock;
 import io.agentscope.core.message.ToolResultBlock;
 import io.agentscope.core.message.ToolUseBlock;
-import io.agentscope.core.model.DashScopeChatModel;
+import io.agentscope.core.model.OpenAIChatModel;
 import io.agentscope.core.tool.Tool;
 import io.agentscope.core.tool.ToolParam;
 import io.agentscope.core.tool.Toolkit;
@@ -59,7 +59,9 @@ public class HookStopAgentExample {
                         + "allowing you to review and confirm the tool calls.");
 
         // Get API key
-        String apiKey = ExampleUtils.getDashScopeApiKey();
+        String apiKey =
+                ExampleUtils.getApiKey(
+                        "DEEPSEEK_API_KEY", "DeepSeek", "https://platform.deepseek.com/api_keys");
 
         // Create toolkit with sensitive tools
         Toolkit toolkit = new Toolkit();
@@ -82,11 +84,12 @@ public class HookStopAgentExample {
                                     + " Always use the appropriate tool when asked to delete files"
                                     + " or send emails.")
                         .model(
-                                DashScopeChatModel.builder()
+                                OpenAIChatModel.builder()
                                         .apiKey(apiKey)
                                         .modelName("qwen-plus")
+                                        .baseUrl("https://api.deepseek.com/v1")
                                         .stream(true)
-                                        .formatter(new DashScopeChatFormatter())
+                                        .formatter(new DeepSeekFormatter())
                                         .build())
                         .toolkit(toolkit)
                         .memory(new InMemoryMemory())

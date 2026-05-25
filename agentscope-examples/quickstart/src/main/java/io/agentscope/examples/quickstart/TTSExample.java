@@ -22,7 +22,7 @@ import io.agentscope.core.message.ContentBlock;
 import io.agentscope.core.message.Msg;
 import io.agentscope.core.message.MsgRole;
 import io.agentscope.core.message.TextBlock;
-import io.agentscope.core.model.DashScopeChatModel;
+import io.agentscope.core.model.OpenAIChatModel;
 import io.agentscope.core.model.tts.AudioPlayer;
 import io.agentscope.core.model.tts.DashScopeRealtimeTTSModel;
 import io.agentscope.core.model.tts.DashScopeTTSModel;
@@ -129,8 +129,12 @@ public class TTSExample {
         TTSHook ttsHook = TTSHook.builder().ttsModel(ttsModel).audioPlayer(player).build();
 
         // 4. Create chat model
-        DashScopeChatModel chatModel =
-                DashScopeChatModel.builder().apiKey(apiKey).modelName("qwen-plus").build();
+        OpenAIChatModel chatModel =
+                OpenAIChatModel.builder()
+                        .apiKey(apiKey)
+                        .modelName("qwen-plus")
+                        .baseUrl("https://api.deepseek.com/v1")
+                        .build();
 
         // 5. Create agent with TTS hook
         ReActAgent agent =
@@ -295,8 +299,12 @@ public class TTSExample {
         System.out.println();
 
         // 1. Create chat model
-        DashScopeChatModel chatModel =
-                DashScopeChatModel.builder().apiKey(apiKey).modelName("qwen-plus").build();
+        OpenAIChatModel chatModel =
+                OpenAIChatModel.builder()
+                        .apiKey(apiKey)
+                        .modelName("qwen-plus")
+                        .baseUrl("https://api.deepseek.com/v1")
+                        .build();
 
         // 2. Create multimodal tool and register it
         DashScopeMultiModalTool multiModalTool = new DashScopeMultiModalTool(apiKey);
